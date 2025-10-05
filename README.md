@@ -65,7 +65,7 @@ Searches for specific gadgets:
 .\Powershell\FindGadgetsByString.ps1 -GadgetString "add sp, sp, #0x10 ; ldp x29, x30, [sp], #0x10 ; hint #0x1f ; ret ;" -InputFile gadgets.txt -ExactOnly -MaxResults 10 -OutputFile matches.txt
 ```
 
-### C++ Prototype (Main.cpp)
+### C++ Prototype (program/Main.cpp)
 
 A test for ROP chains (e.g., thread hijack). Compile and run as admin:
 - Prompt for PID (e.g., Notepad).
@@ -77,7 +77,7 @@ A test for ROP chains (e.g., thread hijack). Compile and run as admin:
    - Generate gadgets: `.\rp-win.exe --file C:\Windows\System32\ntdll.dll --rop=6 > gadgets.txt`
    - Filter: `.\Powershell\FilterReusableGadgets.ps1 -InputFile gadgets.txt`
    - Search pivot: `.\Powershell\FindGadgetsByString.ps1 -GadgetString "add sp, sp, #0x10 ; ldp x29, x30, [sp], #0x10 ; hint #0x1f ; ret ;" -InputFile gadgets.txt -ExactOnly`
-   - Update Main.cpp with address, compile, run for test.
+   - Update program/Main.cpp with address, compile, run for test.
 
 2. Arch Scan:
    - Run `.\Powershell\ScanDllArchTypes.ps1` to identify ARM64 DLLs for ROP.
